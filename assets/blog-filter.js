@@ -8,8 +8,11 @@
 		const picker = document.querySelector(".blog-tag-picker");
 		if (!picker) return;
 
-		const chips = [...document.querySelectorAll(".blog-tag-filter")];
+		const chips = document.querySelectorAll(".blog-show-all, .blog-tag-filter");
 		const showAll = picker.querySelector(".blog-show-all");
+		const available = new Set(
+			[...picker.querySelectorAll("[data-tag]")].map((chip) => chip.dataset.tag),
+		);
 		const years = [...document.querySelectorAll(".blog-year")];
 		const entries = [...document.querySelectorAll(".blog-entry")];
 
@@ -17,7 +20,7 @@
 			const raw = (location.hash || "").replace(/^#/, "");
 			if (raw.startsWith("tag-")) {
 				const body = raw.slice(4);
-				return body ? body.split("+").filter(Boolean) : [];
+				return body.split("+").filter((slug) => available.has(slug));
 			}
 			return [];
 		}
@@ -30,36 +33,35 @@
 		}
 
 		function apply(slugs) {
-			picker.classList.toggle("is-filtered", slugs.length > 0);
-			picker.querySelectorAll(".blog-tag-filter").forEach((chip) => {
-				chip.classList.toggle("is-active", slugs.includes(chip.dataset.tag));
+			const all = slugs.length === 0;
+			chips.forEach((chip) => {
+				const active = chip === showAll ? all : slugs.includes(chip.dataset.tag);
+				chip.setAttribute("aria-pressed", String(active));
 			});
 			years.forEach((el) => {
-				el.hidden = slugs.length > 0;
+				el.hidden = !all;
 			});
 			entries.forEach((entry) => {
-				if (slugs.length === 0) {
-					entry.hidden = false;
-					entry.classList.remove("is-selected");
-					entry.querySelectorAll(".blog-tag-filter").forEach((tag) => {
-						tag.classList.remove("is-active");
-					});
-					return;
-				}
 				const tags = (entry.dataset.tags || "").split(/\s+/).filter(Boolean);
 				const match = slugs.some((slug) => tags.includes(slug));
-				entry.hidden = !match;
+				entry.hidden = !all && !match;
 				entry.classList.toggle("is-selected", match);
-				entry.querySelectorAll(".blog-tag-filter").forEach((tag) => {
-					tag.classList.toggle("is-active", slugs.includes(tag.dataset.tag));
-				});
 			});
 			writeHash(slugs);
 		}
 
 		chips.forEach((chip) => {
-			chip.addEventListener("click", (event) => {
+			// Keep link destinations for sharing, but expose the in-page toggle state.
+			chip.setAttribute("role", "button");
+			chip.addEventListener("keydown", (event) => {
+				if (event.key !== " ") return;
 				event.preventDefault();
+				if (!event.repeat) chip.click();
+			});
+			chip.addEventListener("click", (event) => {
+				if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+				event.preventDefault();
+				if (chip === showAll) return apply([]);
 				const slug = chip.dataset.tag;
 				let slugs = parseHash();
 				if (slugs.includes(slug)) {
@@ -70,13 +72,6 @@
 				apply(slugs);
 			});
 		});
-
-		if (showAll) {
-			showAll.addEventListener("click", (event) => {
-				event.preventDefault();
-				apply([]);
-			});
-		}
 
 		window.addEventListener("hashchange", () => apply(parseHash()));
 		apply(parseHash());

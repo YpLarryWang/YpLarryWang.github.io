@@ -50,7 +50,7 @@
       html.elem(
         "a",
         attrs: (
-          class: "blog-show-all",
+          class: "blog-tag blog-show-all",
           href: "/Blog/",
         ),
         [All],
