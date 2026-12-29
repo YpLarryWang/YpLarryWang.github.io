@@ -29,7 +29,7 @@ Update log available at [Changelog](CHANGELOG_en.md) .
 - 📦 Built-in cross-platform build script based on Python, supporting incremental compilation
 - 📝 Support for generating both HTML pages and PDF documents, with support for linking to PDFs
 - 🌐 Built-in GitHub Actions workflow for one-click website deployment
-- 🌙 Light mode by default, with a dark mode toggle that remembers your choice in the current tab
+- The site uses a fixed light theme with an ivory background
 - 📄 Rich examples and documentation, no prior knowledge required, start writing after [learning Typst basics](https://github.com/Yousa-Mirage/Tufted-Blog-Template/wiki/Typst-%E5%BF%AB%E9%80%9F%E5%85%A5%E9%97%A8%E8%B5%84%E6%96%99)
 
 ## 📦 Environment Setup (One-time Only)
