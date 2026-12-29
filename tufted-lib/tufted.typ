@@ -88,7 +88,6 @@
         let base-js = (
           "/assets/code-blocks.js",
           "/assets/format-headings.js",
-          "/assets/theme-toggle.js",
           "/assets/marginnote-toggle.js",
           "/assets/toc.js",
           "/assets/back-to-top.js",
@@ -123,16 +122,6 @@
                 for (href, title) in header-links {
                   html.a(href: href, title)
                 }
-                html.elem(
-                  "button",
-                  attrs: (
-                    id: "theme-toggle",
-                    class: "theme-toggle-btn",
-                    type: "button",
-                    aria-label: "Toggle theme",
-                  ),
-                  "",
-                )
               },
             )
           }

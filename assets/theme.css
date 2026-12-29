@@ -10,6 +10,7 @@ CSS CUSTOM PROPERTIES (Theme Variables)
 *******************************************************************************/
 
 :root {
+	color-scheme: only light;
 	/* Light mode colors (default) */
 	--theme-bg: #fffff8;
 	--theme-text: #111;
