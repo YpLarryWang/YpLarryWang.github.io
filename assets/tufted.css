@@ -585,11 +585,14 @@ header nav > p {
 }
 
 .site-nav a:any-link {
+	--nav-pad-x: 0.4em;
+	--nav-pad-y: 0.2em;
+	position: relative;
 	text-decoration: none;
 	border-bottom: 0;
 	box-shadow: none;
 	font-size: 1.5rem;
-	padding: 0.2em 0.4em;
+	padding: var(--nav-pad-y) var(--nav-pad-x);
 	margin-top: 1em;
 	border-radius: var(--radius-sm);
 	transition: background-color 120ms ease;
@@ -761,16 +764,19 @@ BLOG INDEX
 	outline-offset: 0.15em;
 }
 
-/* Echo the selection in article metadata, reserving the stroke for the picker. */
+/* Use the same ink and curved stroke for navigation and filters.
+   Article metadata echoes the color alone. */
+.site-nav a[aria-current]:any-link,
 .blog-tag[aria-pressed="true"]:any-link {
 	color: #b45332;
 }
 
+.site-nav a[aria-current]::after,
 .blog-tag-picker [aria-pressed="true"]::after {
 	content: "";
 	position: absolute;
-	inset-inline: 0;
-	bottom: 0.02em;
+	inset-inline: var(--nav-pad-x, 0px);
+	bottom: calc(var(--nav-pad-y, 0px) + 0.02em);
 	height: 0.16em;
 	border-bottom: 0.1em solid currentColor;
 	border-radius: 50%;

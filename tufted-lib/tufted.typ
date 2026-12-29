@@ -119,8 +119,15 @@
             html.nav(
               class: "site-nav",
               {
+                let path = sys.inputs.at("page-path", default: "").trim("/")
+                let section = if path == "" { "/" } else { "/" + path.split("/").first() + "/" }
                 for (href, title) in header-links {
-                  html.a(href: href, title)
+                  if href == section {
+                    let current = if path == href.trim("/") { "page" } else { "location" }
+                    html.elem("a", attrs: (href: href, aria-current: current), title)
+                  } else {
+                    html.a(href: href, title)
+                  }
                 }
               },
             )
