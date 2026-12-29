@@ -232,3 +232,48 @@ CITE THIS POST
 		width: 100%;
 	}
 }
+
+/* Homepage portrait and links share the template's margin column. */
+.profile-photo img {
+	display: block;
+	max-height: 50vh;
+	margin: 0 auto;
+}
+
+.profile-contact {
+	display: block;
+	margin-top: 0.6rem;
+	text-align: center;
+}
+
+/* Leave room for the bio on shorter screens without changing the type. */
+@media (max-height: 850px), (max-width: 1000px) {
+	body > article:has(.profile-photo) {
+		padding-block: 0;
+	}
+
+	section:has(.profile-photo) > :is(p, h2) {
+		margin-block: 0.8rem;
+	}
+}
+
+@media (max-width: 760px) {
+	.marginnote:has(.profile-photo) {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+		background: none;
+		border: 0;
+		padding: 0;
+	}
+
+	.profile-photo img {
+		width: 4.5rem;
+		margin: 0;
+	}
+
+	.profile-contact {
+		margin: 0;
+		text-align: left;
+	}
+}

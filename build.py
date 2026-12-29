@@ -1201,7 +1201,7 @@ def version_asset_links() -> bool:
     """
     import hashlib
 
-    pattern = re.compile(r'(?P<attr>href|src)="(?P<path>/assets/[^"?]+\.(?:css|js))"')
+    pattern = re.compile(r'(?P<attr>href|src)="(?P<path>/?assets/[^"?]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
     digests: dict[str, str] = {}
 
     def digest_for(asset_path: str) -> str | None:
@@ -1220,6 +1220,11 @@ def version_asset_links() -> bool:
 
         def add_version(match: re.Match) -> str:
             path = match.group("path")
+            # 首页使用相对路径，直接打开 _site/index.html 也能加载模板样式和脚本。
+            if html_file == SITE_DIR / "index.html":
+                path = path.lstrip("/")
+            elif not path.startswith("/"):
+                return match.group(0)
             version = digest_for(path)
             if version is None:
                 return match.group(0)

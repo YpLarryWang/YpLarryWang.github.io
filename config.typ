@@ -34,10 +34,7 @@
   /// 自定义页眉元素列表 (content 数组)。显示在页面顶部。
   header-elements: (),
   /// 自定义页脚元素列表 (content 数组)，显示在页面底部。
-  footer-elements: (
-    "© 2026 Yupei Wang",
-    [Powered by #link("https://github.com/Yousa-Mirage/Tufted-Blog-Template")[Tufted-Blog-Template]],
-  ),
+  footer-elements: ("© 2026 Yupei Wang",),
 )
 
 // 更多参数可参考网站配置文档。
