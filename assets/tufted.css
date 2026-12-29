@@ -764,9 +764,7 @@ BLOG INDEX
 	outline-offset: 0.15em;
 }
 
-/* Use the same ink and curved stroke for navigation and filters.
-   Article metadata echoes the color alone. */
-.site-nav a[aria-current]:any-link,
+/* Only filters use the accent. The shared stroke follows the text color. */
 .blog-tag[aria-pressed="true"]:any-link {
 	color: #b45332;
 }
