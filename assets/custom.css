@@ -246,6 +246,32 @@ CITE THIS POST
 	text-align: center;
 }
 
+.profile-links {
+	display: flex;
+	justify-content: center;
+	gap: 0.7rem;
+	margin-top: 0.25rem;
+}
+
+.profile-links a {
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+}
+
+.profile-links img {
+	width: 24px;
+	height: 24px;
+	margin: 0;
+	opacity: 0.62;
+	filter: var(--theme-math-filter);
+}
+
+.profile-links a:is(:hover, :focus-visible) img {
+	opacity: 1;
+}
+
 /* Leave room for the bio on shorter screens without changing the type. */
 @media (max-height: 850px), (max-width: 1000px) {
 	body > article:has(.profile-photo) {
@@ -275,5 +301,9 @@ CITE THIS POST
 	.profile-contact {
 		margin: 0;
 		text-align: left;
+	}
+
+	.profile-links {
+		justify-content: flex-start;
 	}
 }
